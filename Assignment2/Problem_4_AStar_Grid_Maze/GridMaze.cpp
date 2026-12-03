@@ -1,6 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
-const int N=10; const vector<string> baseGrid={"S..#......",".#.#.####.",".#...#..#."," .###.#.##.",".....#....","####.###.#","....#....#",".##.#.##.#",".#....#..#","....#...G."};
+const int N=10; const vector<string> baseGrid={"S..#......",".#.#.####.",".#...#..#.",".###.#.##.",".....#....","####.###.#","....#....#",".##.#.##.#",".#....#..#","....#...G."};
 struct Result{bool found=false;int cost=0,expanded=0;double ms=0;vector<pair<int,int>>path;};
 int heuristic(int r,int c,int mode){int dr=abs(9-r),dc=abs(8-c);return mode==3?int(round(sqrt(dr*dr+dc*dc)*1000)):(dr+dc)*1000;}
 Result solve(int mode,bool blockGoal=false){auto g=baseGrid;if(blockGoal)g[9][8]='#';Result res;auto st=chrono::steady_clock::now();int sr=0,sc=0,tr=9,tc=8;int INF=1e9;int d[N][N],pr[N][N],pc[N][N];bool vis[N][N]={};for(int i=0;i<N;i++)for(int j=0;j<N;j++)d[i][j]=INF,pr[i][j]=pc[i][j]=-1;d[sr][sc]=0;vector<pair<int,int>>dirs={{1,0},{-1,0},{0,1},{0,-1}};
